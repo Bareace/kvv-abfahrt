@@ -1,0 +1,17 @@
+{
+  "name": "kvv-abfahrt",
+  "version": "1.0.0",
+  "description": "Live tram, S-Bahn and bus departures for Karlsruhe (KVV) — pick a stop and a line, see the next departure.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["kvv", "karlsruhe", "efa", "departures", "tram", "s-bahn", "pwa"],
+  "license": "MIT"
+}

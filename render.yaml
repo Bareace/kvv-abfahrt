@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: kvv-abfahrt
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /healthz
