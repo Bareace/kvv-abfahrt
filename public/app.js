@@ -44,6 +44,7 @@ function countdownText(dep, now = Date.now()) {
   if (dep.cancelled) return t('cancelled');
   const m = minutesUntil(dep.time, now);
   if (m <= 0) return t('now');
+  if (m >= 60) return t('inHours', { h: Math.floor(m / 60), m: m % 60 });
   return t('inMin', { n: m });
 }
 
@@ -358,6 +359,8 @@ function paintStop(route) {
     <div class="hero-count ${mins <= 0 ? 'is-now' : ''}">
       ${mins <= 0
         ? `<span class="num">${esc(t('now'))}</span>`
+        : mins >= 60
+        ? `<span class="num">${esc(clock(next.time))}</span>`
         : `<span class="num">${mins}</span><span class="unit">${esc(t('min'))}</span>`}
     </div>
     <div class="hero-meta">
