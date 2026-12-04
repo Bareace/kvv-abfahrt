@@ -1,7 +1,7 @@
 // Caches the app shell so it opens instantly (and offline). Departure data
 // is always fetched live and never cached here.
-const CACHE = 'kvv-abfahrt-v1';
-const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/i18n.js', '/lines.js', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'kvv-abfahrt-v2';
+const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/i18n.js', '/lines.js', '/icon.svg', '/apple-touch-icon.png', '/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
