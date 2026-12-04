@@ -96,6 +96,15 @@ export function parseStops(json) {
 
 const CANCELLED_DELAY = -9999;
 
+/** "Gleis 2(U)" / "Bstg. 3" → "2 (U)" / "3" — the UI adds its own word. */
+export function cleanPlatform(raw) {
+  const s = String(raw ?? '')
+    .replace(/^(Gleis|Gl\.|Bahnsteig|Bstg\.?|Steig|Platform)\s*/i, '')
+    .replace(/\s*\(/, ' (')
+    .trim();
+  return s || null;
+}
+
 /** One EFA departureList entry → compact departure object. */
 export function normalizeDeparture(d) {
   const sl = d?.servingLine ?? {};
@@ -115,7 +124,7 @@ export function normalizeDeparture(d) {
     line,
     product: productFor(sl.motType, line),
     direction: (sl.direction ?? '').trim(),
-    platform: (d?.platformName || d?.platform || '').toString().trim() || null,
+    platform: cleanPlatform(d?.platformName || d?.platform),
     stopId: d?.stopID != null ? String(d.stopID) : null,
     stopName: d?.nameWO || d?.stopName || null,
     plannedTime: planned,

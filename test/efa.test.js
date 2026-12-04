@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  asArray, berlinLocalToEpoch, efaDateToEpoch, normalizeDeparture, parseDepartures, parseStops, productFor,
+  asArray, berlinLocalToEpoch, cleanPlatform, efaDateToEpoch, normalizeDeparture, parseDepartures, parseStops, productFor,
 } from '../src/efa.js';
 import { dmResponse, efaTime, stopFinderResponse } from './fixtures.js';
 
@@ -78,6 +78,13 @@ test('delay without realDateTime still shifts the expected time', () => {
   });
   assert.equal(d.delayMin, 4);
   assert.equal(d.time - d.plannedTime, 4 * 60000);
+});
+
+test('platform names lose their "Gleis" prefix', () => {
+  assert.equal(cleanPlatform('Gleis 3'), '3');
+  assert.equal(cleanPlatform('Gleis 2(U)'), '2 (U)');
+  assert.equal(cleanPlatform('Bstg. 1'), '1');
+  assert.equal(cleanPlatform(''), null);
 });
 
 test('entries without a time are dropped', () => {
